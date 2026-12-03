@@ -36,3 +36,7 @@ Needs from: frontend
 ## 00:47 — lead — DONE
 What: Published the interactive design preview and verified room matches from a signed-out Chrome session.
 Where: https://vibecode-design-ezp1.vercel.app (source f8cc4fa, fixed sample data).
+
+## 01:27 — lead — DONE
+What: Closed the study-room dry run. Its previous handoff requests are closed and the source is archived.
+Where: Git tag archive/study-room-dry-run. Use docs/PLAN.md, docs/CONTRACT.md, and docs/DESIGN.md for the next case.
