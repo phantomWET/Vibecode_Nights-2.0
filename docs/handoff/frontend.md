@@ -2,3 +2,25 @@
 
 Append-only outbox. Only this role writes here. Format in AGENTS.md. Max 5 lines per entry.
 
+
+## 00:01 — frontend — BLOCKED
+What: DRY-RUN / TEAM-CHECK requirements are absent; PLAN, CONTRACT and DESIGN remain templates; frontend has only mocks/.gitkeep.
+Where: docs/PLAN.md, docs/CONTRACT.md, docs/DESIGN.md, frontend/; local HEAD f34ba67; remote freshness unverified (GitHub 404, local sync permission/auth-helper failures).
+
+## 00:01 — frontend — NEED
+What: NEED → lead: provide exact DRY-RUN / TEAM-CHECK acceptance criteria, frontend task, completed API contract and design tokens; restore repository sync access.
+Where: docs/PLAN.md, docs/CONTRACT.md, docs/DESIGN.md; implementation and runtime tests pending requirements; no push performed per human instruction.
+Needs from: lead
+
+## 00:19 — frontend — DONE
+What: TEAM-CHECK form uses the live recommendation API; room/no-match/invalid-input/loading/retry states implemented. Earlier missing-brief blocker resolved by human sync to 7e4f2a5.
+Where: frontend/; start from repo root: cd frontend; npm ci; npm run dev (http://localhost:3000). API defaults to http://localhost:8000; USE_MOCKS=true enables offline fixtures before dev/build.
+
+## 00:19 — frontend — DONE
+What: Typecheck, production build and 4 Chrome Playwright checks passed: 4=Cedar, 5=Maple, 7=no match; invalid values blocked; network retry; 320px viewport without overflow.
+Where: frontend/tests/room-search.spec.ts, frontend/test-results/room-search-mobile.png (local, ignored); test with PLAYWRIGHT_CHANNEL=chrome and both servers running.
+
+## 00:19 — frontend — NEED
+What: NEED → lead: update PLAN and CONTRACT to match TEAM-CHECK recommendations and supply design tokens; verify deployed API URL/CORS. Plain native form delivered per TEAM-CHECK. Human has not authorized push.
+Where: frontend/README.md; NEXT_PUBLIC_API_URL must reach the deployed backend. Deployment and published-link verification remain with lead/product.
+Needs from: lead

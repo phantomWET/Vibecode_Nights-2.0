@@ -1,0 +1,6 @@
+{
+  "birch": { "room": { "id": "birch", "name": "Birch", "capacity": 2 } },
+  "cedar": { "room": { "id": "cedar", "name": "Cedar", "capacity": 4 } },
+  "maple": { "room": { "id": "maple", "name": "Maple", "capacity": 6 } },
+  "no_match": { "room": null }
+}
