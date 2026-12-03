@@ -14,3 +14,7 @@ Where: DRY-RUN.md, 1c1e439
 ## 18:35 — lead — CHANGE
 What: Dry run now includes two design sketches, two sample slides, and visual review.
 Where: DRY-RUN.md and docs/DESIGN.md, c06d477
+
+## 18:46 — lead — DONE
+What: Published the team plan for checking and preserving Codex usage.
+Where: AI-USAGE-PLAN.md, 646dae2
