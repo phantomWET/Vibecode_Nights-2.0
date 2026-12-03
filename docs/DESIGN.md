@@ -5,6 +5,18 @@ Owner: **lead**. Filled right after the case is understood (use theme-factory or
 ## Direction (one sentence)
 <mood, audience, what it should NOT look like>
 
+## Design decision
+
+- User, situation, and primary action:
+- Two concepts and the meaningful difference in layout or interaction:
+- Selected concept, why it serves the task, and the team decision:
+- Product-specific element to carry into the pitch:
+- Main screen, success state, and empty or error state to review:
+
+Use the case context and the product's actual content to sketch two directions. Agree on the composition and the main interaction before choosing tokens. Check whether the defining design choice would still make sense in an unrelated product. If it would, find a feature of this task that can shape the screen more visibly.
+
+Frontend and product use the approved visual direction. The interface prioritizes the user's next action. The deck prioritizes the argument, with screenshots of the working product where they show how the solution works. Review both at their intended display size before the freeze.
+
 ## Theme
 Name:
 
