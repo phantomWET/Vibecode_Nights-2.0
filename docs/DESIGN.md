@@ -17,6 +17,23 @@ Use the case context and the product's actual content to sketch two directions. 
 
 Frontend and product use the approved visual direction. The interface prioritizes the user's next action. The deck prioritizes the argument, with screenshots of the working product where they show how the solution works. Review both at their intended display size before the freeze.
 
+## Study-room preview
+
+Open [design-preview.html](../design-preview.html) to try the proposed library display. The reference informs the near-black field, violet light, and lime action color. The interface arranges the search and a result ticket side by side, then stacks them on small screens. Marks around the table indicate the room's capacity and highlight the seats needed by the group.
+
+| Token | Hex | Role |
+|---|---|---|
+| `--bg` | `#100E16` | Page and text on lime |
+| `--surface` | `#1C1825` | Form field, ticket, and table |
+| `--text` | `#FAF6FF` | Main text |
+| `--muted` | `#C3BACF` | Supporting text |
+| `--primary` | `#D7FA75` | Search action, availability, and seats needed |
+| `--accent` | `#BD9AFF` | Focus ring and seat outlines |
+| `--danger` | `#FFB5C3` | Error text and invalid field border |
+| `--line` | `#453B52` | Rules and outlines |
+
+Use the system sans-serif stack with a large, compact heading. Use the existing 4 px base unit and 12–16 px radii. Keep the keyboard flow and live announcements. For implementation, source room name and capacity from the API and keep the existing loading and retry states. The preview runs with the study-room case's fixed data.
+
 ## Theme
 Name:
 
