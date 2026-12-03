@@ -32,3 +32,7 @@ Needs from: product — verify groups of 4 and 7 from a separate signed-out brow
 What: Implement the study-room visual direction from the interactive preview while retaining the live API, loading, retry, and validation behavior.
 Where: design-preview.html and docs/DESIGN.md, f8cc4fa.
 Needs from: frontend
+
+## 00:47 — lead — DONE
+What: Published the interactive design preview and verified room matches from a signed-out Chrome session.
+Where: https://vibecode-design-ezp1.vercel.app (source f8cc4fa, fixed sample data).
