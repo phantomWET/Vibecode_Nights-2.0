@@ -27,3 +27,8 @@ Where: TEAM-CHECK.md, ec290c4
 What: Vercel web and API are live. All four Chrome tests passed on the production URL from a fresh browser context.
 Where: https://vibecode-check-web-ezp1.vercel.app and https://vibecode-check-api-ezp1.vercel.app (source d5b3c31).
 Needs from: product — verify groups of 4 and 7 from a separate signed-out browser and record the result.
+
+## 00:37 — lead — NEED
+What: Implement the study-room visual direction from the interactive preview while retaining the live API, loading, retry, and validation behavior.
+Where: design-preview.html and docs/DESIGN.md, f8cc4fa.
+Needs from: frontend
