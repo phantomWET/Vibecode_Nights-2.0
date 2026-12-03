@@ -7,7 +7,7 @@
 1. **Примите приглашение** в приватный репозиторий на GitHub (лид пришлёт ссылку).
 2. **Установите**: `git`, GitHub CLI (`gh`), Node.js 20+, Python 3.11+.
 3. **Установите агента** (проверьте актуальную инструкцию OpenAI, команды меняются):
-   - Codex CLI: на момент написания `npm i -g @openai/codex`, вход через аккаунт ChatGPT при первом запуске.
+   - Codex CLI (macOS/Linux): `curl -fsSL https://chatgpt.com/codex/install.sh | sh`, затем в папке репозитория команда `codex` и вход «Sign in with ChatGPT». Для Windows и других способов смотрите документацию OpenAI (developers.openai.com/codex/cli).
 4. **Авторизуйте git сами**: `gh auth login` (через браузер). Потом проверьте: `gh auth status`.
    Токены и ключи **никогда не отдавайте ИИ и не вставляйте в чат**.
 5. **Клонируйте репозиторий** и настройте имя:
@@ -26,7 +26,7 @@
 
 | Роль | Папка | Кто |
 |------|-------|-----|
-| lead | корень, CONTRACT, PLAN, деплой | владелец Mac (Claude Code) |
+| lead | корень, CONTRACT, PLAN, деплой | владелец Mac (Codex) |
 | backend | `/backend` | |
 | frontend | `/frontend` | |
 | product | `/docs/PITCH.md`, `/pitch`, `/data` | |
@@ -35,7 +35,7 @@
 
 ```
 You are the <ROLE> agent (backend | frontend | product) in a 4-person hackathon team.
-We work in this git repository. Other agents (including a Claude Code agent as "lead")
+We work in this git repository. Other agents (including the lead's agent as "lead")
 work in the same repo on their own folders.
 
 1. Read AGENTS.md fully and follow it strictly. It is the source of truth for rules.

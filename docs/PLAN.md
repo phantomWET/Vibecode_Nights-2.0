@@ -5,7 +5,7 @@ Owner: **lead**. Event start: __:__  |  Feature freeze: __:__  |  Pitch: __:__
 ## Roles → people → tools
 | Role     | Human | Tool          |
 |----------|-------|---------------|
-| lead     |       | Claude Code (Mac) |
+| lead     |       | Codex CLI (Mac, ChatGPT Plus) |
 | backend  |       | Codex / ChatGPT |
 | frontend |       | Codex / ChatGPT |
 | product  |       | ChatGPT       |
@@ -13,7 +13,7 @@ Owner: **lead**. Event start: __:__  |  Feature freeze: __:__  |  Pitch: __:__
 ## Timeline (for ~2.5 h, shift to real schedule)
 | Time       | Phase |
 |------------|-------|
-| 0:00-0:15  | Read case together. Lead gets requirements, MVP, risks from Claude. |
+| 0:00-0:15  | Read case together. Lead gets requirements, MVP, risks from Codex. |
 | 0:15-0:35  | Lead fills CONTRACT + PLAN, creates skeleton, pushes. Others pull, say READY in handoff. |
 | 0:35-2:00  | Parallel build. Small commits, handoff entries. |
 | 2:00-2:30  | Integration, bugs, deploy. Feature freeze at 2:00. |

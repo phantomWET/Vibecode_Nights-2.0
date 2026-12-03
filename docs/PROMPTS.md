@@ -1,6 +1,6 @@
 # PROMPTS.md — ready prompts for the lead (copy, replace <...>)
 
-## 1. Case analysis (minute 0-15, Claude)
+## 1. Case analysis (minute 0-15, Codex / ChatGPT)
 ```
 Hackathon case below. We have 2.5 hours, 4 people, AI coding agents. Stack: Next.js + FastAPI.
 Give me, concisely:
@@ -13,7 +13,7 @@ Case:
 <paste case>
 ```
 
-## 2. Contract + plan (minute 15-35, Claude Code in repo)
+## 2. Contract + plan (minute 15-35, Codex in repo)
 ```
 Read AGENTS.md. Based on this MVP: <paste MVP>.
 Fill docs/CONTRACT.md (models, endpoints, env vars) and docs/PLAN.md (tasks split by roles
@@ -54,25 +54,25 @@ no secrets in git history (git log -p | search for keys), deploy is up. Tag stab
 
 ## 8. Theme + design tokens (right after the case analysis)
 ```
-Use theme-factory. Propose 3 themes (or a custom one) fitting this case and audience: <paste case summary>.
+Use $theme-factory. Propose 3 themes (or a custom one) fitting this case and audience: <paste case summary>.
 After I choose, write it into docs/DESIGN.md (colors with hex, fonts, spacing, radius). Check text contrast.
 ```
 
 ## 9. UI pass with design skills
 ```
-Using frontend-design and docs/DESIGN.md, restyle <screen/component> in /frontend. State the design direction
-in one sentence first. Do not add new colors or fonts outside DESIGN.md. Then run impeccable critique and fix
+Using $frontend-design and docs/DESIGN.md, restyle <screen/component> in /frontend. State the design direction
+in one sentence first. Do not add new colors or fonts outside DESIGN.md. Then run $impeccable critique and fix
 only the top 5 issues.
 ```
 
 ## 10. Pitch deck
 ```
-Use frontend-slides. Build the deck from docs/PITCH.md (6 slides max), theme from docs/DESIGN.md.
+Use $frontend-slides. Build the deck from docs/PITCH.md (6 slides max), theme from docs/DESIGN.md.
 Slide 5 uses the architecture diagram from /pitch/diagram.png. Export a PDF backup to /pitch.
 ```
 
 ## 11. Architecture diagram
 ```
-Use excalidraw-diagram. Draw how our system works in 5-7 boxes: user -> frontend -> backend -> LLM/data.
+Use $excalidraw-diagram. Draw how our system works in 5-7 boxes: user -> frontend -> backend -> LLM/data.
 Render to /pitch/diagram.png and check the render for overlaps.
 ```

@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Install selected Claude Code skills on the LEAD's machine. Read docs/SKILLS.md first.
+# Install selected agent skills for Codex on the LEAD's machine. Read docs/SKILLS.md first.
 # Skips anything already installed. Prints commit hashes so you can note exactly what you installed.
+# Override the destination with SKILLS_DEST=/path if needed.
 set -euo pipefail
 
-DEST="${HOME}/.claude/skills"
+DEST="${SKILLS_DEST:-${HOME}/.agents/skills}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$DEST"
@@ -33,11 +34,14 @@ git clone --depth 1 --quiet https://github.com/coleam00/excalidraw-diagram-skill
 echo "commit: $(git -C "$TMP/excali" rev-parse HEAD)"
 install_dir "$TMP/excali" excalidraw-diagram
 
-cat <<'EOF'
+cat <<EOF
+
+Installed into: $DEST
 
 Next (manual):
-1. In Claude Code: /plugin marketplace add pbakaus/impeccable   then install it via /plugin
+1. Impeccable (from the repo root): npx impeccable install   then restart Codex and run: \$impeccable init
+   (see https://github.com/pbakaus/impeccable for details)
 2. Diagrams renderer (needs uv: brew install uv):
-   cd ~/.claude/skills/excalidraw-diagram/references && uv sync && uv run playwright install chromium
-3. READ each SKILL.md and scripts/ before first use. Restart Claude Code.
+   cd $DEST/excalidraw-diagram/references && uv sync && uv run playwright install chromium
+3. READ each SKILL.md and scripts/ before first use. Restart Codex and run /skills to check they are listed.
 EOF
