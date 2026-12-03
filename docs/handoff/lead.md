@@ -22,3 +22,8 @@ Where: AI-USAGE-PLAN.md, 646dae2
 ## 23:52 — lead — CHANGE
 What: Use the short team integration check for the room-search case.
 Where: TEAM-CHECK.md, ec290c4
+
+## 00:29 — lead — DONE
+What: Vercel web and API are live. All four Chrome tests passed on the production URL from a fresh browser context.
+Where: https://vibecode-check-web-ezp1.vercel.app and https://vibecode-check-api-ezp1.vercel.app (source d5b3c31).
+Needs from: product — verify groups of 4 and 7 from a separate signed-out browser and record the result.
