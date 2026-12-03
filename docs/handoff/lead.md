@@ -18,3 +18,7 @@ Where: DRY-RUN.md and docs/DESIGN.md, c06d477
 ## 18:46 — lead — DONE
 What: Published the team plan for checking and preserving Codex usage.
 Where: AI-USAGE-PLAN.md, 646dae2
+
+## 23:52 — lead — CHANGE
+What: Use the short team integration check for the room-search case.
+Where: TEAM-CHECK.md, ec290c4
