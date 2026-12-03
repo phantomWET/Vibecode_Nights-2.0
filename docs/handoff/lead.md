@@ -10,3 +10,7 @@ Where: docs/LEAD_CODEX.md; local renderer uses PLAYWRIGHT_BROWSERS_PATH=0
 ## 18:17 — lead — DONE
 What: Published the study-room dry run with role prompts and acceptance checks.
 Where: DRY-RUN.md, 1c1e439
+
+## 18:35 — lead — CHANGE
+What: Dry run now includes two design sketches, two sample slides, and visual review.
+Where: DRY-RUN.md and docs/DESIGN.md, c06d477
