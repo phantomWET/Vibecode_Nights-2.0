@@ -9,7 +9,7 @@ New case direction confirmed on 4 December 2026. Target user: finance operations
 | Lead (Egor) | VoiceOS sign-in and local adapter, integration and submission | Two different spoken requests call the two correct tools and update the browser |
 | Backend | Upload, validation, monthly filtering, department/category totals and CSV export | A draft is excluded, amounts match expected totals and employee columns are absent from download |
 | Frontend | Upload, input summary, waiting and report states, download | Status and figures visibly change after a voice action; demo loads with sample data while backend is being built |
-| Product | Fictional expense files, expected totals, timed baseline, demo and recording | Two files include November approved and draft rows, an adjacent month and fictional personal data; manual and voice runs reach the same result |
+| Product | Fictional expense files, expected totals, timed baseline and required screen recording | Two files include November approved and draft rows, an adjacent month and fictional personal data; manual and voice runs reach the same result |
 
 ## Live demo
 
@@ -26,6 +26,14 @@ Time the same task from loaded files to a checked export, manually and with Voic
 |---|---|
 | 19:45 | Backend and frontend agree on sample totals; first VoiceOS tool-call attempt |
 | 20:10 | Complete a live local run and verify the exported file |
-| 20:20 | Stop adding features, fix demo failures and record the backup |
-| 20:50 | Rehearse, verify code and demo links open outside the team account and without VPN |
-| 21:00 | Submit the repository and a working project or video link. Defense: 2 minutes demo and 3 minutes questions. |
+| 20:20 | Stop adding features and rehearse the recording |
+| 20:35 | Capture a complete screen recording in one take |
+| 20:50 | Upload the video to Yandex Disk and prepare the repository link |
+| 21:10 | Verify both links signed out and without VPN, then submit |
+| 21:20 | Submission deadline confirmed by Egor. The PDF still displays 21:00. |
+
+## Required video and submission
+
+- Submit the repository URL and the Yandex Disk video URL via [the organizers' form](https://forms.yandex.ru/u/6b12981649af472a018789f8).
+- Record the screen in one unedited take, up to 2 minutes. Include the VoiceOS integration, the spoken request, the agent response, and the actual result in the browser. The organizers recommend subtitles when speech is used.
+- Suggested take: show the integration in VoiceOS, load the two demo files, speak the report request, show the VoiceOS response, then verify the totals and open the downloaded result. Product owns recording and upload. Lead owns repository access and submission.

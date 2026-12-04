@@ -79,3 +79,8 @@ Where: docs/CONTRACT.md, docs/PLAN.md
 ## 19:33 — lead — DONE
 What: Both finance tools pass against a local test backend. Live VoiceOS install and team backend are pending.
 Where: voiceos/README.md, voiceos/voiceos.integration.json
+
+## 19:40 — lead — CHANGE
+What: Submit by 21:20 per Egor. Required demo is an unedited screen recording up to two minutes, shared on Yandex Disk.
+Where: docs/PLAN.md (recording checklist and submission form)
+Needs from: product — prepare and upload the take; show VoiceOS integration, query, agent response and output.
