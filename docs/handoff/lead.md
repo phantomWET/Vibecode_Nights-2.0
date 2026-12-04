@@ -93,3 +93,7 @@ Needs from: product — recording and expected totals; lead — repository link.
 ## 19:57 — lead — DONE
 What: A spoken Russian VoiceOS request reached the local test service through inspect_expense_files. Report generation with the team backend is pending.
 Where: voiceos/server.js, GET /api/state
+
+## 19:59 — lead — DONE
+What: Both spoken VoiceOS tools reached the test service. The report call sent 2026-11 and approved_only=true; team backend/browser run remains open.
+Where: voiceos/server.js, data/expected-november-2026.csv, pitch/recording.md
