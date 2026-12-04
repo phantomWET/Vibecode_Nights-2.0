@@ -75,3 +75,7 @@ Where: docs/CONTRACT.md, docs/DESIGN.md
 ## 19:32 — lead — NEED
 What: NEED → product: prepare fictional CSVs, expected totals, timed baseline and demo steps.
 Where: docs/CONTRACT.md, docs/PLAN.md
+
+## 19:33 — lead — DONE
+What: Both finance tools pass against a local test backend. Live VoiceOS install and team backend are pending.
+Where: voiceos/README.md, voiceos/voiceos.integration.json
