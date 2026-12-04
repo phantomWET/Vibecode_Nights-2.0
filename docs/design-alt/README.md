@@ -12,7 +12,7 @@ Base: frontend commit `ca5f038` (before the dark glass styling). Logic and API c
 - Report appears: panel highlight, total counts up from 0 (final frame is always the exact backend string), table rows slide in, per-row share bars.
 - Styled upload drop zone and file cards.
 - Fits 1280×720 without scrolling (total, counters, all 4 rows). Single column on mobile. Animations off with `prefers-reduced-motion`.
-- Colors only from `docs/DESIGN.md`. Fonts deviate from the documented Inter: needs lead approval.
+- Dark theme in the same palette as the current frontend (near-black #0C0C0D, light text #F5F3F1, orange accent #FF803D), chosen by the team over the light tokens in `docs/DESIGN.md`. Fonts deviate from the documented Inter: needs lead approval.
 - Fonts load via `next/font/google`, so `npm run build` needs internet.
 
 ## Screenshots
