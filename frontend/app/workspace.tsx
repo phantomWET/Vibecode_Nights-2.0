@@ -38,7 +38,18 @@ async function checked(response: Response) {
   throw new Error(body?.error?.message || "Сервер не смог выполнить запрос.");
 }
 
-export default function Workspace({mock, paused = false}: {mock: boolean; paused?: boolean}) {
+const MONTHS = ["январ", "феврал", "март", "апрел", "ма", "июн", "июл", "август", "сентябр", "октябр", "ноябр", "декабр"];
+// Turns a typed request like "Собери отчёт за ноябрь 2026" into YYYY-MM; defaults to the demo month.
+export function monthFromText(text: string) {
+  const iso = text.match(/(20\d{2})-(0[1-9]|1[0-2])/);
+  if (iso) return iso[1] + "-" + iso[2];
+  const lower = text.toLowerCase();
+  const year = lower.match(/20\d{2}/)?.[0] || "2026";
+  const index = MONTHS.findIndex((stem, i) => i === 4 ? /ма[йяе]/.test(lower) : lower.includes(stem));
+  return year + "-" + String((index < 0 ? 10 : index) + 1).padStart(2, "0");
+}
+
+export default function Workspace({mock, paused = false, command}: {mock: boolean; paused?: boolean; command?: {text: string; id: number}}) {
   const [state, setState] = useState<State>(mock ? {files: fixture.files, report: null} : {files: [], report: null});
   const [selected, setSelected] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
@@ -103,6 +114,17 @@ export default function Workspace({mock, paused = false}: {mock: boolean; paused
         reason instanceof Error ? reason.message : "Загрузка не удалась.");
     } finally { uploading.current = false; setBusy(false); }
   }
+
+  useEffect(() => {
+    if (!command) return;
+    const month = monthFromText(command.text);
+    const approved_only = !/черновик/i.test(command.text) || /без черновик|исключ/i.test(command.text);
+    setError("");
+    if (mock) { setState(previous => ({...previous, report: fixture.report})); return; }
+    fetch(api + "/api/report", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({month, approved_only}), signal: AbortSignal.timeout(10000)})
+      .then(checked).then(response => response.json()).then(report => setState(previous => ({...previous, report})))
+      .catch(reason => setError(reason instanceof TypeError ? "Сервер недоступен. Проверьте подключение." : reason instanceof Error ? reason.message : "Не удалось собрать отчёт."));
+  }, [command, mock]);
 
   async function download() {
     setError("");
