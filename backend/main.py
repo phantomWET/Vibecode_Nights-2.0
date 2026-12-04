@@ -14,6 +14,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, StrictBool, StringConstraints
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 app = FastAPI(title="Monthly Expense Reporting")
 origins = {"http://localhost:3000", "http://127.0.0.1:3000"}
@@ -66,6 +67,22 @@ async def validation_error(request: Request, _error: RequestValidationError):
     return JSONResponse(
         status_code=422,
         content={"error": {"code": "INVALID_REQUEST", "message": message}},
+    )
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_error(request: Request, error: StarletteHTTPException):
+    if request.url.path == "/api/batch" and error.status_code == 400:
+        payload = {
+            "code": "INVALID_BATCH",
+            "message": "Send the CSV files as multipart form data in the files field.",
+        }
+    else:
+        payload = {"code": f"HTTP_{error.status_code}", "message": str(error.detail)}
+    return JSONResponse(
+        status_code=error.status_code,
+        content={"error": payload},
+        headers=error.headers,
     )
 
 
