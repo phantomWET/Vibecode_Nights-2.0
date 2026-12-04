@@ -33,3 +33,7 @@ Where: frontend/; run cd frontend, npm ci, npm run dev. USE_MOCKS=true enables a
 What: NEED → lead: integrate the backend branch and verify the actual VoiceOS commands on Mac. The browser has been verified against the real report endpoint invoked directly.
 Where: frontend/README.md, docs/CONTRACT.md
 Needs from: lead
+
+## 20:10 — frontend — DONE
+What: Applied the requested black, glass and orange palette with report reveal, one-shot highlight and reduced-motion support. Chrome checks passed for mobile layout and CSV download.
+Where: frontend/app/style.css and frontend/app/workspace.tsx, on frontend branch.
