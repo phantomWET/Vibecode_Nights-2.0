@@ -1,64 +1,32 @@
-# CONTRACT.md — single source of truth
+# Contract — На восемь
 
-Owner: **lead**. Others request changes via handoff (`NEED`/`CHANGE`). Last updated: HH:MM
+Owner: lead. Browser at localhost:3000, FastAPI at localhost:8000. Allow the frontend origin via CORS. Frontend uses `NEXT_PUBLIC_API_URL`. The local VoiceOS tool adapter calls the same HTTP API. Use one backend process with in-memory demo state and UTF-8 JSON.
 
-## Case summary (3 lines max)
-- Problem:
-- User:
-- MVP in one sentence:
-
-## Runtime
-| Item        | Value                         |
-|-------------|-------------------------------|
-| Frontend    | http://localhost:3000         |
-| Backend     | http://localhost:8000         |
-| Backend URL env for frontend | `NEXT_PUBLIC_API_URL=http://localhost:8000` |
-| CORS        | backend allows `http://localhost:3000` (and deployed frontend URL) |
-| Data format | JSON, UTF-8, `snake_case` keys |
-| IDs         | strings                       |
-| Dates       | ISO 8601 strings              |
-
-## Env variables (names only, values in `.env`, never commit)
-| Name | Used by | Purpose |
-|------|---------|---------|
-| `LLM_API_KEY` | backend | key for LLM provider (test key with spend limit) |
-| `NEXT_PUBLIC_API_URL` | frontend | backend base URL |
-| `USE_MOCKS` | frontend | `true` = use `frontend/mocks/*`, no backend needed |
-
-## Error format (all endpoints)
-```json
-{ "error": { "code": "string", "message": "human readable" } }
+## State
+```ts
+type Phrase = { number: number; start_ms: number; end_ms: number };
+type SavedLoop = { name: string; phrase_number: number; speed_percent: number };
+type Playback = { revision: number; phrase_number: number; speed_percent: number; loop: boolean };
+type State = { phrases: Phrase[]; playback: Playback | null; saved_loops: SavedLoop[] };
 ```
-HTTP status: 400 bad input, 404 not found, 500 server error.
 
-## Data models
-```
-Item {
-  id: string
-  title: string
-  created_at: string (ISO 8601)
-}
-```
-(Replace with real models after the case is known.)
+Seed six four-second phrases, numbered 1–6, from 0 to 24000 ms. Product supplies an original track at 120 BPM with the first downbeat at 0 ms. Frontend serves it as `/rehearsal.wav`.
 
 ## Endpoints
-Status: `TODO` → `MOCKED` → `DONE` (backend marks DONE in handoff, lead updates here).
 
-### GET /api/health — DONE-by-default
-Response 200: `{ "status": "ok" }`
+- `GET /api/health` → `200 {"status":"ok"}`.
+- `GET /api/state` → `200 State`. Initially playback is null and saved_loops is empty. Return `Cache-Control: no-store`.
+- `POST /api/play` body `{"phrase_number":3,"speed_percent":75,"loop":true}` or `{"name":"поворот","speed_percent":100,"loop":true}`. Exactly one target. Accept integer speeds from 50 to 125. Speed defaults to 100 for a numbered phrase or the saved speed for a name. Loop defaults to true. Return `200 State`; advance playback revision on every successful play, starting at 1.
+- `POST /api/loops` body `{"name":"поворот"}`. Save current phrase and speed under the trimmed name. Match names case-insensitively and replace existing matches. Return `200 State`; preserve playback revision. Return 409 if no phrase has started.
+- Error shape: `{"error":{"code":"string","message":"human readable"}}`. Unknown phrase or preset → 404; invalid fields → 400 or 422.
 
-### GET /api/items — TODO
-Query: none
-Response 200: `{ "items": [Item] }`
+Browser: after an initial click to enable audio, poll state every 400 ms. Seek and start only on a new playback revision, apply speed, and use the selected phrase boundaries. Repeat jumps to the phrase start. Otherwise pause at its end. Saving updates the list without restarting playback.
 
-### POST /api/items — TODO
-Body: `{ "title": string }`
-Response 201: `Item`
+## VoiceOS tools
 
-(Copy this block for every endpoint. Keep it short: method, path, body, response, status.)
+| Tool | Input and behavior |
+|---|---|
+| `play_phrase` | `phrase_number` or `name`, optional `speed_percent` and `loop`. POST /api/play. Use to start a specific phrase or recall a named loop. |
+| `save_current_loop` | `name`. POST /api/loops. Use when asked to name or save the active phrase. |
 
-## Mocks
-Frontend keeps mock responses in `frontend/mocks/<endpoint>.json`, identical in shape to the real response.
-
-## Change log (lead appends)
-- HH:MM — initial contract
+Check confirmation behavior on the installed app and use its supported settings. Use the standard Agent Mode shortcut for the first live run.

@@ -1,51 +1,35 @@
-# PLAN.md
+# Plan — На восемь
 
-Owner: **lead**. Event start: __:__  |  Feature freeze: __:__  |  Pitch: __:__
+Team choice confirmed on 4 December 2026. A dance coach can repeat a difficult eight-count while staying in front of the group.
 
-## Roles → people → tools
-| Role     | Human | Tool          |
-|----------|-------|---------------|
-| lead     |       | Codex CLI (Mac, ChatGPT Plus) |
-| backend  |       | Codex / ChatGPT |
-| frontend |       | Codex / ChatGPT |
-| product  |       | ChatGPT       |
+## Parallel work
 
-## Timeline (for ~2.5 h, shift to real schedule)
-| Time       | Phase |
-|------------|-------|
-| 0:00-0:15  | Read case together. Lead gets requirements, MVP, risks from Codex. |
-| 0:15-0:35  | Lead fills CONTRACT + PLAN, creates skeleton, pushes. Others pull, say READY in handoff. |
-| 0:35-2:00  | Parallel build. Small commits, handoff entries. |
-| 2:00-2:30  | Integration, bugs, deploy. Feature freeze at 2:00. |
-| last 30 min| Pitch: slides, demo script, backup demo video. |
+| Owner | First task | Acceptance check |
+|---|---|---|
+| Lead | Install local VoiceOS tool adapter, verify tool selection, integrate and deliver | A Russian command via VoiceOS changes actual playback |
+| Backend | Implement the four HTTP endpoints in CONTRACT.md | Play phrase 3 at 75%, save under a name, recall at 100% |
+| Frontend | Build one rehearsal screen and audio loop against sample state, then connect HTTP | The phrase and tempo are readable on a projector and the audio loops |
+| Product | Supply the original track, validate the scenario, prepare and record demo | 120 BPM, six eight-counts starting at 0, simple movement sequence and Russian demo commands |
 
-## MVP scope
-Must have (demo path):
-1.
-2.
-3.
-Nice to have (only if time remains):
--
-Out of scope:
--
+Product owns the source audio in `data/`; frontend serves a copy at `/rehearsal.wav`. Frontend can use a temporary track while waiting for the original.
 
-## Tasks
-Status: `todo` / `doing` / `done` / `blocked`
+## Live demo
 
-| ID | Task | Owner | Depends on | Status | Acceptance check |
-|----|------|-------|------------|--------|------------------|
-| T1 | Repo skeleton, health endpoint, frontend shell | lead | — | todo | both run locally |
-| T2 | | backend | T1 | todo | |
-| T3 | | frontend | T1 | todo | |
-| T4 | Pitch outline + test data | product | — | todo | |
-| T5 | Integration with real API | lead | T2, T3 | todo | demo path works end to end |
-| T6 | Deploy + backup demo video | lead | T5 | todo | public URL opens |
+1. Coach demonstrates the step and activates Agent Mode.
+2. «Третью восьмёрку на 75 процентов, повторяй». The app highlights phrase 3 and repeats its slowed audio.
+3. «Сохрани этот кусок как “поворот”». The preset appears while playback continues.
+4. «Поворот в обычном темпе». The same part returns at 100%.
 
-## Demo path (the one scenario we show)
-1.
-2.
-3.
+Stretch: wake phrase, tested after the full path works. Backup: a fresh recording of the same working VoiceOS demo.
 
-## Risks / fallbacks
-- LLM API slow or down → cached sample responses.
-- Deploy fails → run locally + demo video.
+## Checkpoints (Moscow time)
+
+| By | Outcome |
+|---|---|
+| 19:25 | VoiceOS sign-in and first tool-call attempt on the lead Mac, with backend and player development in parallel |
+| 19:55 | Two real agent tools complete the local scenario |
+| 20:20 | Feature freeze. Fix demo failures, then capture the backup and rehearse |
+| 20:50 | Code and demo links open outside the team's account and without VPN; live flow and video ready |
+| 21:00 | Submit both links. Defense is 2 minutes of demo and 3 minutes of questions |
+
+A working local player is enough to produce the backup video. For submission, use the working project URL or the video URL.

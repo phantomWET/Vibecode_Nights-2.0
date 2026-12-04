@@ -40,3 +40,18 @@ Where: https://vibecode-design-ezp1.vercel.app (source f8cc4fa, fixed sample dat
 ## 01:27 — lead — DONE
 What: Closed the study-room dry run. Its previous handoff requests are closed and the source is archived.
 Where: Git tag archive/study-room-dry-run. Use docs/PLAN.md, docs/CONTRACT.md, and docs/DESIGN.md for the next case.
+
+## 19:07 — lead — NEED
+What: NEED → backend: implement rehearsal state and play/save endpoints.
+Where: docs/CONTRACT.md, docs/PLAN.md
+Needs from: backend
+
+## 19:07 — lead — NEED
+What: NEED → frontend: build the six-phrase player against sample state, then wire the live API.
+Where: docs/CONTRACT.md, docs/DESIGN.md, docs/PLAN.md
+Needs from: frontend
+
+## 19:07 — lead — NEED
+What: NEED → product: supply 120 BPM demo audio, sketch the movement and rehearse the demo.
+Where: docs/PLAN.md, data/, pitch/
+Needs from: product
