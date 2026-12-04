@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import fixture from "../mocks/finance.json";
 
 type Register = { id: string; name: string; row_count: number };
@@ -11,6 +11,26 @@ const amount = (value: string) => {
   const [whole, fraction = "00"] = value.split(".");
   return new Intl.NumberFormat("ru-RU").format(BigInt(whole)) + "," + fraction.padEnd(2, "0");
 };
+
+// Display-only count-up; the final frame always shows the exact backend string.
+function CountUp({value}: {value: string}) {
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    const target = Number(value);
+    if (!Number.isFinite(target) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setShown(value); return; }
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 1100);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setShown(t < 1 ? (target * eased).toFixed(2) : value);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return <>{amount(shown)}</>;
+}
 
 async function checked(response: Response) {
   if (response.ok) return response;
@@ -107,41 +127,56 @@ export default function Workspace({mock}: {mock: boolean}) {
   }
 
   const report = state.report;
+  const statusTone = mock || connected ? "ok" : connected === null ? "wait" : "off";
   return <main>
     <header className="hero">
-      <div><h1>Отчёт по расходам</h1><p>Загрузите реестры и попросите VoiceOS собрать отчёт за месяц.</p></div>
-      <span className="status" role="status">{mock ? "Тестовые данные" : connected === null ? "Подключаемся…" : connected ? "API подключён" : "Нет связи с API"}</span>
+      <div className="hero-copy">
+        <p className="eyebrow">Голосовой помощник · Финансы</p>
+        <h1>Отчёт по расходам</h1>
+        <p className="lead">Загрузите реестры и попросите VoiceOS собрать отчёт за месяц.</p>
+      </div>
+      <span className={"status status-" + statusTone} role="status"><i aria-hidden="true" />{mock ? "Тестовые данные" : connected === null ? "Подключаемся…" : connected ? "API подключён" : "Нет связи с API"}</span>
     </header>
     <div className="workspace">
       <section className="panel" aria-labelledby="registers">
-        <h2 id="registers">Реестры расходов</h2>
+        <h2 id="registers"><span className="step">1</span>Реестры расходов</h2>
         <form onSubmit={upload}>
-          <label htmlFor="files">Выберите CSV-файлы</label>
-          <input ref={input} id="files" type="file" accept=".csv,text/csv" multiple disabled={busy} onChange={event => {
+          <label htmlFor="files" className="drop">
+            <span className="drop-icon" aria-hidden="true">CSV</span>
+            <span className="drop-text"><strong>Выберите CSV-файлы</strong>
+              <small>{selected.length ? "Выбрано файлов: " + selected.length : "Можно выбрать несколько реестров сразу"}</small></span>
+          </label>
+          <input ref={input} id="files" className="file-input" type="file" accept=".csv,text/csv" multiple disabled={busy} onChange={event => {
             setSelected(Array.from(event.target.files || [])); setError("");
           }} />
           <button type="submit" disabled={!selected.length || busy}>{busy ? "Загрузка…" : "Загрузить реестры"}</button>
         </form>
         {error && <p className="error" role="alert">{error}</p>}
         {state.files.length ? <ul className="files" aria-label="Загруженные реестры">
-          {state.files.map(file => <li key={file.id}><strong>{file.name}</strong><span>Строк: {file.row_count}</span></li>)}
+          {state.files.map((file, i) => <li key={file.id} style={{"--i": i} as CSSProperties}><span className="file-badge" aria-hidden="true">CSV</span><strong>{file.name}</strong><span>Строк: {file.row_count}</span></li>)}
         </ul> : <p className="hint">Загруженные файлы появятся здесь.</p>}
       </section>
-      <section className="panel" aria-labelledby="report-title">
-        <div className="report-head"><h2 id="report-title">Месячный отчёт</h2>
-          {report && <button type="button" disabled={busy || connected === false} onClick={download}>Скачать CSV</button>}
+      <section className={"panel report-panel" + (report ? " is-ready" : "")} aria-labelledby="report-title">
+        <div className="report-head"><h2 id="report-title"><span className="step">2</span>Месячный отчёт</h2>
+          {report && <button type="button" className="download" disabled={busy || connected === false} onClick={download}><span aria-hidden="true">↓</span> Скачать CSV</button>}
         </div>
         <span className="sr-only" role="status">{report ? "Готов отчёт за " + month(report.month) : ""}</span>
-        {report ? <>
-          <div className="totals"><div><p>{month(report.month)}</p><strong className="total">{amount(report.total)} {report.currency}</strong></div>
+        {report ? <div className="report-body" key={report.month + report.total}>
+          <div className="totals"><div><p className="month">{month(report.month)}</p><strong className="total"><CountUp value={report.total} /> <span className="currency">{report.currency}</span></strong></div>
           <dl><div><dt>Включено строк</dt><dd>{report.included_rows}</dd></div><div className="drafts"><dt>Исключено черновиков</dt><dd>{report.excluded_draft_rows}</dd></div></dl></div>
           {report.groups.length ? <div className="table-wrap"><table>
             <thead><tr><th scope="col">Отдел</th><th scope="col">Категория</th><th scope="col">Сумма</th></tr></thead>
-            <tbody>{report.groups.map(group => <tr key={JSON.stringify([group.department, group.category])}><td>{group.department}</td><td>{group.category}</td><td>{amount(group.total)} {report.currency}</td></tr>)}</tbody>
-          </table></div> : <p>За этот месяц нет расходов, подходящих под условия отчёта.</p>}
-        </> : <div className="waiting">
+            <tbody>{report.groups.map((group, i) => {
+              const share = Number(report.total) > 0 ? Math.max(2, Math.round(Number(group.total) / Number(report.total) * 100)) : 0;
+              return <tr key={JSON.stringify([group.department, group.category])} style={{"--i": i, "--share": share + "%"} as CSSProperties}>
+                <td>{group.department}</td><td>{group.category}</td>
+                <td><span className="share" aria-hidden="true"><span /></span><span className="amt">{amount(group.total)} {report.currency}</span></td></tr>;
+            })}</tbody>
+          </table></div> : <p className="empty">За этот месяц нет расходов, подходящих под условия отчёта.</p>}
+        </div> : <div className={"waiting" + (state.files.length && !busy ? " listening" : "")}>
+          <div className="voice" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map(i => <span key={i} style={{"--i": i} as CSSProperties} />)}</div>
           <strong>{busy ? "Загружаем реестры…" : state.files.length ? "Ожидаем команду VoiceOS" : "Загрузите реестры, чтобы начать"}</strong>
-          {state.files.length > 0 && !busy && <p>«Собери отчёт за ноябрь 2026 года. Только утверждённые расходы, по отделам и категориям, без имён и почты».</p>}
+          {state.files.length > 0 && !busy && <p className="quote">«Собери отчёт за ноябрь 2026 года. Только утверждённые расходы, по отделам и категориям, без имён и почты».</p>}
           {mock && !busy && <button type="button" onClick={() => setState(previous => ({...previous, report: fixture.report}))}>Показать пример отчёта</button>}
         </div>}
       </section>
