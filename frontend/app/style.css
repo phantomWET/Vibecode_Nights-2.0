@@ -110,3 +110,21 @@ th:last-child,td:last-child{text-align:right;white-space:nowrap;font-weight:700}
 @media(max-width:860px){html{font-size:16px}.workspace{grid-template-columns:1fr}main{padding:16px 12px 32px}.hero{padding:24px}.panel{padding:18px}.share{display:none}dl div{min-width:0}.totals{grid-template-columns:1fr}th,td{padding:10px 6px}td{font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .amt{display:inline-block;min-width:7.6em;vertical-align:middle}
+
+/* Role switcher (scenarios from mocks/roles.json) */
+.product-shell{min-height:100vh}
+.role-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;max-width:1320px;margin:auto;padding:14px 28px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.role-label{flex:none;color:var(--muted);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.role-options{display:flex;flex-wrap:wrap;gap:6px;padding:2px}
+.role-options::-webkit-scrollbar{display:none}
+.role-options label{position:relative;flex:none}
+.role-options input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.role-options span{display:block;padding:7px 11px;border-radius:999px;font-size:.74rem;font-weight:600;white-space:nowrap;color:var(--muted);
+  background:color-mix(in srgb,var(--text) 5%,transparent);border:1px solid var(--line);transition:color .2s,background .2s,border-color .2s}
+.role-options label:hover span{color:var(--text);border-color:color-mix(in srgb,var(--primary) 50%,transparent)}
+.role-options .is-active span{color:var(--on-primary);background:var(--primary);border-color:var(--primary);box-shadow:0 6px 18px -8px var(--primary)}
+.role-options input:focus-visible+span{outline:3px solid var(--primary);outline-offset:2px}
+.role-summary{grid-template-columns:1fr}.role-summary strong{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--primary)}
+.report-panel .waiting{padding:36px 24px}
+@media(max-width:860px){.role-bar{padding:10px 12px}.role-label{display:none}}

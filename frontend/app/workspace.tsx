@@ -38,7 +38,7 @@ async function checked(response: Response) {
   throw new Error(body?.error?.message || "Сервер не смог выполнить запрос.");
 }
 
-export default function Workspace({mock}: {mock: boolean}) {
+export default function Workspace({mock, paused = false}: {mock: boolean; paused?: boolean}) {
   const [state, setState] = useState<State>(mock ? {files: fixture.files, report: null} : {files: [], report: null});
   const [selected, setSelected] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
@@ -49,7 +49,7 @@ export default function Workspace({mock}: {mock: boolean}) {
   const revision = useRef(0);
 
   useEffect(() => {
-    if (mock) return;
+    if (mock || paused) return;
     let active = true;
     let timer: ReturnType<typeof setTimeout>;
     let controller: AbortController | undefined;
@@ -74,7 +74,7 @@ export default function Workspace({mock}: {mock: boolean}) {
     }
     void poll();
     return () => { active = false; clearTimeout(timer); controller?.abort(); };
-  }, [mock]);
+  }, [mock, paused]);
 
   async function upload(event: FormEvent) {
     event.preventDefault();
