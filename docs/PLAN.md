@@ -6,10 +6,12 @@ New case direction confirmed on 4 December 2026. Target user: finance operations
 
 | Owner | Scope | Acceptance check |
 |---|---|---|
-| Lead (Egor) | VoiceOS sign-in and local adapter, integration and submission | Two different spoken requests call the two correct tools and update the browser |
+| Lead (Egor) | VoiceOS sign-in and local adapter, integration and final submission | Two different spoken requests call the two correct tools and update the browser |
 | Backend | Upload, validation, monthly filtering, department/category totals and CSV export | A draft is excluded, amounts match expected totals and employee columns are absent from download |
 | Frontend | Upload, input summary, waiting and report states, download | Status and figures visibly change after a voice action; demo loads with sample data while backend is being built |
 | Product | Fictional expense files, expected totals, timed baseline and required screen recording | Two files include November approved and draft rows, an adjacent month and fictional personal data; manual and voice runs reach the same result |
+
+| QA and delivery | Verify the output and validate the submission package from a signed-out browser | Totals match the expected values, the CSV excludes personal fields, the one-take video opens on Yandex Disk, and the repository link opens without the team account |
 
 ## Live demo
 
@@ -36,4 +38,4 @@ Time the same task from loaded files to a checked export, manually and with Voic
 
 - Submit the repository URL and the Yandex Disk video URL via [the organizers' form](https://forms.yandex.ru/u/6b12981649af472a018789f8).
 - Record the screen in one unedited take, up to 2 minutes. Include the VoiceOS integration, the spoken request, the agent response, and the actual result in the browser. The organizers recommend subtitles when speech is used.
-- Suggested take: show the integration in VoiceOS, load the two demo files, speak the report request, show the VoiceOS response, then verify the totals and open the downloaded result. Product owns recording and upload. Lead owns repository access and submission.
+- Suggested take: show the integration in VoiceOS, load the two demo files, speak the report request, show the VoiceOS response, then verify the totals and open the downloaded result. Product directs and records the take. QA and delivery uploads the approved recording to Yandex Disk, verifies the video and repository links, and hands both links to the lead. Lead resolves repository access and submits the form.

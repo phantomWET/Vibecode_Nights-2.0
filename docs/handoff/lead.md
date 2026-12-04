@@ -84,3 +84,8 @@ Where: voiceos/README.md, voiceos/voiceos.integration.json
 What: Submit by 21:20 per Egor. Required demo is an unedited screen recording up to two minutes, shared on Yandex Disk.
 Where: docs/PLAN.md (recording checklist and submission form)
 Needs from: product — prepare and upload the take; show VoiceOS integration, query, agent response and output.
+
+## 19:43 — lead — NEED
+What: NEED → QA and delivery: verify expected CSV output, check recording requirements, upload the approved take and verify both submission links.
+Where: docs/PLAN.md
+Needs from: product — recording and expected totals; lead — repository link.
