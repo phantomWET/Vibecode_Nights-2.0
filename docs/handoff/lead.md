@@ -102,3 +102,7 @@ Where: voiceos/server.js, data/expected-november-2026.csv, pitch/recording.md
 What: Real Mac run with dccb052 backend and ca5f038 frontend: spoken report request returned 200, browser showed EUR 500.00 and CSV matched the reference.
 Where: localhost:3000, GET /api/report.csv, data/expected-november-2026.csv
 Needs from: product — record a single take and repeat the spoken file inspection on the real batch.
+
+## 20:13 — lead — DONE
+What: Integrated backend and frontend into main. Six backend tests, frontend production build, both adapter tools against the running backend, and the reference CSV check passed.
+Where: README.md, backend/verify_demo.py, localhost:3000

@@ -1,8 +1,36 @@
-# Hackathon template
+# Voice-controlled expense reporting
 
-Multi-agent hackathon starter: 4 humans, 4 Codex/ChatGPT agents (lead on the central Mac), coordinated through files in this repo.
+A finance operator uploads expense registers and asks VoiceOS to prepare a monthly report. The browser shows the total and generates a CSV grouped by department and category. The sample export excludes employee names and email addresses.
 
-## Structure
+## Run the demo on a Mac
+
+Use Python 3.11+ and Node.js 20.9+. Run the backend and frontend in separate terminals, from the repository root.
+
+Backend:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.txt
+.venv/bin/python -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+Frontend:
+
+```sh
+cd frontend
+npm ci
+USE_MOCKS=false NEXT_PUBLIC_API_URL=http://127.0.0.1:8000 npm run dev
+```
+
+1. Connect the [VoiceOS tool adapter](voiceos/README.md).
+2. Open [the local report screen](http://localhost:3000) and upload both [demo inputs](data/README.md).
+3. Ask «Какие реестры расходов загружены и сколько в них строк?». Expect two files and ten rows.
+4. Ask «Собери отчёт за ноябрь 2026 года, только утверждённые расходы». Expect **EUR 500.00**, **6 included rows**, and **2 excluded November drafts**.
+5. Download the CSV and compare with [the reference output](data/expected-november-2026.csv).
+
+See [the product idea](PRODUCT-IDEA.md), [ownership](TEAM-ROLES.md), and [the recording rundown](pitch/recording.md).
+
+## Repository structure
 ```
 AGENTS.md            rules for all agents (single source)
 docs/CONTRACT.md     APIs, data models, env vars (lead owns)
@@ -26,16 +54,6 @@ data/ pitch/         test data, slides, video (product owns)
 2. `gh auth login`, `gh auth status`.
 3. Install: git, Node 20+, Python 3.11+, Codex CLI (`curl -fsSL https://chatgpt.com/codex/install.sh | sh`, sign in with ChatGPT; check the official docs for current details).
 4. Dry run on a made-up case for ~1 hour. Fix what hurts, update AGENTS.md.
-
-## Run (after skeleton exists)
-```
-# backend
-cd backend && python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt && uvicorn main:app --reload --port 8000
-
-# frontend
-cd frontend && npm install && npm run dev
-```
 
 ## Secrets
 Copy `.env.example` to `.env`. Never commit `.env`.
