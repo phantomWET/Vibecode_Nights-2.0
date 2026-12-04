@@ -45,3 +45,7 @@ Where: frontend/app/role-demo.tsx, frontend/mocks/roles.json and PRODUCT-IDEA.md
 ## 20:19 — frontend — CHANGE
 What: Integrated the dark finance workspace and presentation role switcher with the combined main branch.
 Where: frontend/, PRODUCT-IDEA.md.
+
+## 20:22 — frontend — DONE
+What: Polished presentation controls and report states. Verified keyboard switching, desktop and mobile layouts, reduced motion, retained finance state and CSV in Chrome.
+Where: frontend/app/role-demo.tsx, frontend/app/style.css and frontend/app/workspace.tsx.

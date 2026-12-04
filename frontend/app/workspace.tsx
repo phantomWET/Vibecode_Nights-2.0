@@ -109,7 +109,7 @@ export default function Workspace({mock, paused = false}: {mock: boolean; paused
   const report = state.report;
   return <main>
     <header className="hero">
-      <div><span className="brand">Финансы / VoiceOS</span><h1>Отчёт по расходам</h1><p>Загрузите реестры и попросите VoiceOS собрать отчёт за месяц.</p></div>
+      <div><h1>Отчёт по расходам</h1><p>Загрузите реестры и попросите VoiceOS собрать отчёт за месяц.</p></div>
       <span className="status" role="status" data-state={connected === false ? "offline" : "ready"}>{mock ? "Тестовые данные" : connected === null ? "Подключаемся…" : connected ? "API подключён" : "Нет связи с API"}</span>
     </header>
     <div className="workspace">
@@ -129,7 +129,7 @@ export default function Workspace({mock, paused = false}: {mock: boolean; paused
       </section>
       <section className="panel" aria-labelledby="report-title">
         <div className="report-head"><h2 id="report-title">Месячный отчёт</h2>
-          {report && <button type="button" disabled={busy || connected === false} onClick={download}>Скачать CSV</button>}
+          {report && report.groups.length > 0 && <button type="button" disabled={busy || connected === false} onClick={download}>Скачать CSV</button>}
         </div>
         <span className="sr-only" role="status">{report ? "Готов отчёт за " + month(report.month) : ""}</span>
         {report ? <div className="report-body" key={JSON.stringify(report)}>
