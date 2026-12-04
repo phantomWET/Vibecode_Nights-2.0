@@ -97,3 +97,8 @@ Where: voiceos/server.js, GET /api/state
 ## 19:59 — lead — DONE
 What: Both spoken VoiceOS tools reached the test service. The report call sent 2026-11 and approved_only=true; team backend/browser run remains open.
 Where: voiceos/server.js, data/expected-november-2026.csv, pitch/recording.md
+
+## 20:10 — lead — DONE
+What: Real Mac run with dccb052 backend and ca5f038 frontend: spoken report request returned 200, browser showed EUR 500.00 and CSV matched the reference.
+Where: localhost:3000, GET /api/report.csv, data/expected-november-2026.csv
+Needs from: product — record a single take and repeat the spoken file inspection on the real batch.
