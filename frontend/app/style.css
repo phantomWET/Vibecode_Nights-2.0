@@ -103,3 +103,14 @@ th:last-child, td:last-child { text-align: right; white-space: nowrap }
   .totals::after { display: none }
   button:hover:not(:disabled), button:active:not(:disabled) { transform: none }
 }
+
+.role-bar {
+  max-width: 1280px; margin: auto; padding: 16px 24px 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+}
+.role-bar label { color: var(--light); font-size: .85rem }
+.role-bar select {
+  max-width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: #333; color: var(--text); font: inherit;
+}
+@media (max-width: 760px) { .role-bar { padding-inline: 12px } }

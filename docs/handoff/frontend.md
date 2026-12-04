@@ -37,3 +37,7 @@ Needs from: lead
 ## 20:10 — frontend — DONE
 What: Applied the requested black, glass and orange palette with report reveal, one-shot highlight and reduced-motion support. Chrome checks passed for mobile layout and CSV download.
 Where: frontend/app/style.css and frontend/app/workspace.tsx, on frontend branch.
+
+## 20:17 — frontend — DONE
+What: Added eight role-switching presentation examples while preserving the live accounting workflow. Chrome verified all scenarios, mobile layout and retained accounting state.
+Where: frontend/app/role-demo.tsx, frontend/mocks/roles.json and PRODUCT-IDEA.md on frontend.
