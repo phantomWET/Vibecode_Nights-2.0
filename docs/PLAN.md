@@ -10,7 +10,6 @@ New case direction confirmed on 4 December 2026. Target user: finance operations
 | Backend | Upload, validation, monthly filtering, department/category totals and CSV export | A draft is excluded, amounts match expected totals and employee columns are absent from download |
 | Frontend | Upload, input summary, waiting and report states, download | Status and figures visibly change after a voice action; demo loads with sample data while backend is being built |
 | Product | Fictional expense files, expected totals, timed baseline and required screen recording | Two files include November approved and draft rows, an adjacent month and fictional personal data; manual and voice runs reach the same result |
-
 | QA and delivery | Verify the output and validate the submission package from a signed-out browser | Totals match the expected values, the CSV excludes personal fields, the one-take video opens on Yandex Disk, and the repository link opens without the team account |
 
 ## Live demo
