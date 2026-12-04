@@ -1,5 +1,7 @@
 # Alternative design (for comparison only)
 
+Live preview (sample data, no backend): https://vibecode-design-alt-hackathonvibe.vercel.app
+
 This branch is an optional alternative to the frontend design on the `frontend` branch / `main`.
 It does not replace that design. The team compares both and decides what to merge or delete.
 
