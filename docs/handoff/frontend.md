@@ -24,3 +24,12 @@ Where: frontend/tests/room-search.spec.ts, frontend/test-results/room-search-mob
 What: NEED → lead: update PLAN and CONTRACT to match TEAM-CHECK recommendations and supply design tokens; verify deployed API URL/CORS. Plain native form delivered per TEAM-CHECK. Human has not authorized push.
 Where: frontend/README.md; NEXT_PUBLIC_API_URL must reach the deployed backend. Deployment and published-link verification remain with lead/product.
 Needs from: lead
+
+## 19:55 — frontend — DONE
+What: Built the finance workspace and verified upload, live report polling, errors, mobile layout and aggregate CSV. Real API from backend/monthly-expense-report returned EUR 240.00, three included rows and one draft.
+Where: frontend/; run cd frontend, npm ci, npm run dev. USE_MOCKS=true enables a standalone preview.
+
+## 19:55 — frontend — NEED
+What: NEED → lead: integrate the backend branch and verify the actual VoiceOS commands on Mac. The browser has been verified against the real report endpoint invoked directly.
+Where: frontend/README.md, docs/CONTRACT.md
+Needs from: lead
