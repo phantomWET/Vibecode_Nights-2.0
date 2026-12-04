@@ -1,37 +1,31 @@
-# Plan — Dance Rewind
+# Plan — Voice-controlled finance reporting
 
-The dance concept was selected on 4 December 2026. Dance Rewind is the working title. A dance coach can repeat a difficult eight-count while staying in front of the group.
+New case direction confirmed on 4 December 2026. Target user: finance operations specialist consolidating expense registers for a department manager. Initial market hypothesis: teams in international companies. Use VoiceOS on the lead Mac and one local browser. A Russian voice layer is a later localization hypothesis, subject to technical validation.
 
 ## Parallel work
 
-| Owner | First task | Acceptance check |
+| Owner | Scope | Acceptance check |
 |---|---|---|
-| Lead (Egor) | Finish VoiceOS sign-in if needed, test the local tool adapter, integrate and verify delivery links | A Russian command via VoiceOS changes actual playback |
-| Backend | Implement the four HTTP endpoints in CONTRACT.md | Play phrase 3 at 75%, save under a name, recall at 100% |
-| Frontend | Build one rehearsal screen and audio loop against sample state, then connect HTTP | The phrase and tempo are readable on a projector and the audio loops |
-| Product | Supply the original track, prepare a two-minute rehearsal demo and record a backup | 120 BPM, six eight-counts starting at 0, simple movement sequence and Russian demo commands |
-
-Product owns the source audio in `data/`; frontend serves a copy at `/rehearsal.wav`. Frontend can use a temporary track while waiting for the original.
-
-Build status at 19:27: plan, interface direction and API contract are committed. No implementation has been pushed to main. Team members can start in parallel using the contract. The frontend can connect as soon as the backend play endpoint responds; lead can test VoiceOS with a stub tool in the meantime.
+| Lead (Egor) | VoiceOS sign-in and local adapter, integration and submission | Two different spoken requests call the two correct tools and update the browser |
+| Backend | Upload, validation, monthly filtering, department/category totals and CSV export | A draft is excluded, amounts match expected totals and employee columns are absent from download |
+| Frontend | Upload, input summary, waiting and report states, download | Status and figures visibly change after a voice action; demo loads with sample data while backend is being built |
+| Product | Fictional expense files, expected totals, timed baseline, demo and recording | Two files include November approved and draft rows, an adjacent month and fictional personal data; manual and voice runs reach the same result |
 
 ## Live demo
 
-1. Coach demonstrates the step and activates Agent Mode.
-2. «Третью восьмёрку на 75 процентов, повторяй». The app highlights phrase 3 and repeats its slowed audio.
-3. «Сохрани этот кусок как “поворот”». The preset appears while playback continues.
-4. «Поворот в обычном темпе». The same part returns at 100%.
+1. Load two fictional CSVs from different departments.
+2. «Какие реестры уже загружены?» VoiceOS picks the inspection tool.
+3. «Собери отчёт за ноябрь 2026. Только утверждённые расходы, по отделам и категориям, без имён и почты». VoiceOS picks report generation.
+4. Show totals, excluded drafts and the downloadable CSV. Check one expected group against the source.
 
-Stretch: wake phrase, tested after the full path works. Backup: a fresh recording of the same working VoiceOS demo.
+## Time and business model
 
-## Checkpoints (Moscow time)
+Time the same task from loaded files to a checked export, manually and with VoiceOS. Record the input size and manual steps, and use multiple runs if possible. Savings per month = time difference in hours × actual monthly runs. Multiply by fully loaded hourly cost for a scenario. Treat frequency and buyer willingness to pay as hypotheses until confirmed. Price hypothesis: team subscription. Validate on a paid pilot and measure per-customer operating costs separately.
 
-| By | Outcome |
+| By (Moscow) | Outcome |
 |---|---|
-| 19:40 | VoiceOS sign-in and first tool-call attempt with a stub on the lead Mac, with backend and player development in parallel |
-| 20:05 | Two real agent tools complete the local scenario |
-| 20:20 | Feature freeze. Fix demo failures, then capture the backup and rehearse |
-| 20:50 | Code and demo links open outside the team's account and without VPN; live flow and video ready |
-| 21:00 | Submit both links. Defense is 2 minutes of demo and 3 minutes of questions |
-
-A working local player is enough to produce the backup video. For submission, use the working project URL or the video URL.
+| 19:45 | Backend and frontend agree on sample totals; first VoiceOS tool-call attempt |
+| 20:10 | Complete a live local run and verify the exported file |
+| 20:20 | Stop adding features, fix demo failures and record the backup |
+| 20:50 | Rehearse, verify code and demo links open outside the team account and without VPN |
+| 21:00 | Submit the repository and a working project or video link. Defense: 2 minutes demo and 3 minutes questions. |

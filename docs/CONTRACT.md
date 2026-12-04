@@ -1,32 +1,34 @@
-# Contract — Dance Rewind
+# Contract — Voice-controlled finance reporting
 
-Owner: lead. Browser at localhost:3000, FastAPI at localhost:8000. Allow the frontend origin via CORS. Frontend uses `NEXT_PUBLIC_API_URL`. The local VoiceOS tool adapter calls the same HTTP API. Use one backend process with in-memory demo state and UTF-8 JSON.
+Owner: lead. One workflow: a finance operations specialist turns uploaded expense registers into a monthly summary safe to share with management. Demo data is fictional.
 
-## State
-```ts
-type Phrase = { number: number; start_ms: number; end_ms: number };
-type SavedLoop = { name: string; phrase_number: number; speed_percent: number };
-type Playback = { revision: number; phrase_number: number; speed_percent: number; loop: boolean };
-type State = { phrases: Phrase[]; playback: Playback | null; saved_loops: SavedLoop[] };
+## Runtime
+- Browser at localhost:3000 and FastAPI at 127.0.0.1:8000. Browser uses NEXT_PUBLIC_API_URL and backend allows the frontend origin via CORS.
+- One active batch on one local backend process. VoiceOS receives month, file identifiers and reporting instructions. Its local tool adapter calls the backend. No source rows or personal fields go into VoiceOS tool responses.
+
+## Data
+
+Inputs are UTF-8 comma-separated CSV files, with headers:
+```csv
+expense_date,department,category,amount,currency,status,employee_name,employee_email
+2026-11-12,Operations,Travel,129.90,EUR,approved,Sample Employee,sample@example.test
 ```
-
-Seed six four-second phrases, numbered 1–6, from 0 to 24000 ms. Product supplies an original track at 120 BPM with the first downbeat at 0 ms. Frontend serves it as `/rehearsal.wav`.
+Dates are YYYY-MM-DD. Amounts use decimal arithmetic, with up to two fractional digits. Demo currency is EUR. Status is approved or draft. For an eligible month reject mixed currencies instead of summing them. Preview counts rows across the whole batch. Reject invalid files with a useful message identifying the affected file.
 
 ## Endpoints
 
-- `GET /api/health` → `200 {"status":"ok"}`.
-- `GET /api/state` → `200 State`. Initially playback is null and saved_loops is empty. Return `Cache-Control: no-store`.
-- `POST /api/play` body `{"phrase_number":3,"speed_percent":75,"loop":true}` or `{"name":"поворот","speed_percent":100,"loop":true}`. Exactly one target. Accept integer speeds from 50 to 125. Speed defaults to 100 for a numbered phrase or the saved speed for a name. Loop defaults to true. Return `200 State`; advance playback revision on every successful play, starting at 1.
-- `POST /api/loops` body `{"name":"поворот"}`. Save current phrase and speed under the trimmed name. Match names case-insensitively and replace existing matches. Return `200 State`; preserve playback revision. Return 409 if no phrase has started.
-- Error shape: `{"error":{"code":"string","message":"human readable"}}`. Unknown phrase or preset → 404; invalid fields → 400 or 422.
+- `GET /api/health` → `{"status":"ok"}`.
+- `POST /api/batch`: multipart repeated field `files`, one or more files. Success replaces the active batch and clears previous report. Return state below.
+- `GET /api/state` → `{"files":[{"id":"f1","name":"sales.csv","row_count":8}],"report":null}`. When ready, report is `{"month":"2026-11","currency":"EUR","included_rows":6,"excluded_draft_rows":2,"total":"2370.00","groups":[{"department":"Sales","category":"Travel","total":"2370.00"}]}` with actual matching groups and counts. Return current state without browser caching.
+- `POST /api/report` body `{"month":"2026-11","approved_only":true}`. Filter by calendar month, filter out drafts when requested, group by department and category. Store and return the report object. Number formats remain decimal strings. When no rows match, show a clear empty state.
+- `GET /api/report.csv` downloads the current report with headers `department,category,total,currency`. The output contains aggregate rows exclusively. No employee columns. Protect text cells against spreadsheet formula interpretation.
+- Errors use `{"error":{"code":"string","message":"human readable"}}`. Missing active batch/report → 409, invalid input → 400 or 422.
 
-Browser: after an initial click to enable audio, poll state every 400 ms. Seek and start only on a new playback revision, apply speed, and use the selected phrase boundaries. Repeat jumps to the phrase start. Otherwise pause at its end. Saving updates the list without restarting playback.
+Browser polls state every 600 ms. The user uploads the batch and downloads the report in the browser. The agent can inspect the batch and create a report by voice. The uploaded originals are read-only.
 
 ## VoiceOS tools
 
-| Tool | Input and behavior |
+| Tool | Backend call and expected behavior |
 |---|---|
-| `play_phrase` | `phrase_number` or `name`, optional `speed_percent` and `loop`. POST /api/play. Use to start a specific phrase or recall a named loop. |
-| `save_current_loop` | `name`. POST /api/loops. Use when asked to name or save the active phrase. |
-
-Check confirmation behavior on the installed app and use its supported settings. Use the standard Agent Mode shortcut for the first live run.
+| `inspect_expense_files` | GET /api/state. Return only file identifiers/counts and total row count, without source rows or file names. |
+| `build_monthly_expense_report` | POST /api/report. Required `month` in YYYY-MM; optional `approved_only` defaults to true. Return ready status, month, included count and excluded draft count. The browser displays the actual report and download. |

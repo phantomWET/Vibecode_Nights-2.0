@@ -59,3 +59,19 @@ Needs from: product
 ## 19:27 — lead — CHANGE
 What: Use Dance Rewind as the working title. The play/save scenario and API shapes are set in the contract.
 Where: docs/PLAN.md, docs/CONTRACT.md, docs/DESIGN.md
+
+## 19:32 — lead — CHANGE
+What: Finance reporting replaces Dance Rewind. Goal: upload two expense CSVs and create a monthly expense report by voice.
+Where: docs/PLAN.md, docs/CONTRACT.md, docs/DESIGN.md
+
+## 19:32 — lead — NEED
+What: NEED → backend: implement CSV upload and expense report endpoints with exact totals.
+Where: docs/CONTRACT.md
+
+## 19:32 — lead — NEED
+What: NEED → frontend: build file upload and monthly report workspace using the new contract.
+Where: docs/CONTRACT.md, docs/DESIGN.md
+
+## 19:32 — lead — NEED
+What: NEED → product: prepare fictional CSVs, expected totals, timed baseline and demo steps.
+Where: docs/CONTRACT.md, docs/PLAN.md
