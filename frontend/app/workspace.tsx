@@ -107,6 +107,7 @@ export default function Workspace({mock, paused = false}: {mock: boolean; paused
   }
 
   const report = state.report;
+  const maxGroup = report?.groups.reduce((max, group) => Math.max(max, Math.abs(Number(group.total))), 0) || 0;
   return <main>
     <header className="hero">
       <div><h1>Отчёт по расходам</h1><p>Загрузите реестры и попросите VoiceOS собрать отчёт за месяц.</p></div>
@@ -120,6 +121,9 @@ export default function Workspace({mock, paused = false}: {mock: boolean; paused
           <input ref={input} id="files" type="file" accept=".csv,text/csv" multiple disabled={busy} onChange={event => {
             setSelected(Array.from(event.target.files || [])); setError("");
           }} />
+          {selected.length > 0 && <ul className="upload-queue" aria-label="Файлы к загрузке">
+            {selected.map((file, index) => <li key={JSON.stringify([file.name, index])}>{file.name}</li>)}
+          </ul>}
           <button type="submit" disabled={!selected.length || busy}>{busy ? "Загрузка…" : "Загрузить реестры"}</button>
         </form>
         {error && <p className="error" role="alert">{error}</p>}
@@ -135,9 +139,13 @@ export default function Workspace({mock, paused = false}: {mock: boolean; paused
         {report ? <div className="report-body" key={JSON.stringify(report)}>
           <div className="totals"><div><p>{month(report.month)}</p><strong className="total">{amount(report.total)} {report.currency}</strong></div>
           <dl><div><dt>Включено строк</dt><dd>{report.included_rows}</dd></div><div className="drafts"><dt>Исключено черновиков</dt><dd>{report.excluded_draft_rows}</dd></div></dl></div>
-          {report.groups.length ? <div className="table-wrap"><table>
+          {report.groups.length ? <div className="table-wrap" role="region" aria-label="Расходы по отделам и категориям" tabIndex={0}><table>
             <thead><tr><th scope="col">Отдел</th><th scope="col">Категория</th><th scope="col">Сумма</th></tr></thead>
-            <tbody>{report.groups.map(group => <tr key={JSON.stringify([group.department, group.category])}><td>{group.department}</td><td>{group.category}</td><td>{amount(group.total)} {report.currency}</td></tr>)}</tbody>
+            <tbody>{report.groups.map(group => <tr key={JSON.stringify([group.department, group.category])}><td>{group.department}</td><td>{group.category}</td><td className="group-amount"><span>{amount(group.total)} {report.currency}</span>
+              {maxGroup > 0 && Number.isFinite(maxGroup) && <span className="group-meter" aria-hidden="true">
+                <i style={{width: Math.abs(Number(group.total)) / maxGroup * 100 + "%"}} />
+              </span>}
+            </td></tr>)}</tbody>
           </table></div> : <p>За этот месяц нет расходов, подходящих под условия отчёта.</p>}
         </div> : <div className="waiting" aria-busy={busy}>
           <strong>{busy ? "Загружаем реестры…" : state.files.length ? "Ожидаем команду VoiceOS" : "Загрузите реестры, чтобы начать"}</strong>

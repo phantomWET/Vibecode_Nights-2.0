@@ -49,3 +49,7 @@ Where: frontend/, PRODUCT-IDEA.md.
 ## 20:22 — frontend — DONE
 What: Polished presentation controls and report states. Verified keyboard switching, desktop and mobile layouts, reduced motion, retained finance state and CSV in Chrome.
 Where: frontend/app/role-demo.tsx, frontend/app/style.css and frontend/app/workspace.tsx.
+
+## 20:27 — frontend — DONE
+What: Improved receipt selection and report scanning with proportional group bars. Sample matches team reference: 500.00 EUR, six included rows, two drafts and four groups.
+Where: frontend/app/workspace.tsx, frontend/app/style.css and frontend/mocks/finance.json. Build and Chrome checks passed at 1440 and 390 px, including exact CSV contents.

@@ -127,3 +127,13 @@ th:last-child, td:last-child { text-align: right; white-space: nowrap }
   .role-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .role-options span { width: 100% }
 }
+
+.upload-queue {
+  margin: 0; padding: 8px 12px; list-style: none; background: rgb(0 0 0 / .24);
+  border: 1px solid var(--line); border-radius: 12px; color: var(--text); overflow-wrap: anywhere;
+}
+.upload-queue li + li { margin-top: 4px }
+.group-amount { font-weight: 650 }
+.group-meter { display: block; width: clamp(68px, 12vw, 128px); margin: 4px 0 0 auto; height: 4px; background: var(--line); border-radius: 999px }
+.group-meter i { display: block; height: 100%; background: var(--hot); border-radius: inherit }
+.table-wrap:focus-visible { outline-offset: -2px }
