@@ -34,3 +34,17 @@ The tests cover the published November example (EUR 240.00, three included
 rows, one excluded draft), unknown months, malformed CSV, mixed currency,
 batch replacement, decimal arithmetic, CSV privacy and local CORS. They run
 without a network service or credentials once dependencies are installed.
+
+## Team demo check
+
+After the browser uploads the two files in data/ and VoiceOS builds November
+2026, run this from the integrated checkout. It only reads state and export,
+so it does not change the active batch or report.
+
+```sh
+python backend/verify_demo.py
+```
+
+Expected: EUR 500.00, 6 included rows, 2 November drafts excluded, and all
+four aggregate rows match data/expected-november-2026.csv. The helper also
+accepts --expected when that file lives in a separate checkout.

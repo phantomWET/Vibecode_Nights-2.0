@@ -16,3 +16,8 @@ Needs from: lead — integrate this branch and run the live VoiceOS flow with pr
 What: Both repo MCP tools pass against real FastAPI; control report totals EUR 240.00 with 3 included rows and 1 excluded draft. Six regression tests pass.
 Where: backend/README.md and backend/test_expense_api.py on backend/monthly-expense-report.
 Needs from: lead — confirm scope of any expanded data handling and run spoken commands on Mac.
+
+## 20:07 — backend — DONE
+What: Chrome frontend + both real MCP calls + FastAPI passed with team fixtures: EUR 500.00, 6 included, 2 drafts, exact four-row CSV.
+Where: frontend ca5f038, data/ and voiceos/ a22390b, backend/monthly-expense-report. After spoken demo run python backend/verify_demo.py from the integrated checkout.
+Needs from: lead — confirm spoken VoiceOS flow on Mac and hand the verified build to recording.
