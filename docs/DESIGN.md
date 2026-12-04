@@ -1,4 +1,4 @@
-# Design — На восемь
+# Design — Dance Rewind
 
 Owner: lead. The coach reads the screen from across the rehearsal room.
 

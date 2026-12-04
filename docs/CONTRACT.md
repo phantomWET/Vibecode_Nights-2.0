@@ -1,4 +1,4 @@
-# Contract — На восемь
+# Contract — Dance Rewind
 
 Owner: lead. Browser at localhost:3000, FastAPI at localhost:8000. Allow the frontend origin via CORS. Frontend uses `NEXT_PUBLIC_API_URL`. The local VoiceOS tool adapter calls the same HTTP API. Use one backend process with in-memory demo state and UTF-8 JSON.
 

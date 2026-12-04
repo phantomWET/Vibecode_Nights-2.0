@@ -55,3 +55,7 @@ Needs from: frontend
 What: NEED → product: supply 120 BPM demo audio, sketch the movement and rehearse the demo.
 Where: docs/PLAN.md, data/, pitch/
 Needs from: product
+
+## 19:27 — lead — CHANGE
+What: Use Dance Rewind as the working title. The play/save scenario and API shapes are set in the contract.
+Where: docs/PLAN.md, docs/CONTRACT.md, docs/DESIGN.md
