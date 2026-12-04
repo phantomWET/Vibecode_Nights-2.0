@@ -1,46 +1,15 @@
-# PITCH.md — 3-minute pitch template
+# Voice-controlled expense reporting
 
-Owner: **product**. Fill the case-specific parts at the event; everything else is ready.
+## Three-minute pitch
 
-## Structure (≈ 3:00)
-| Time | Block | Content |
-|------|-------|---------|
-| 0:00-0:20 | Hook | One striking fact, question or tiny story about the user's pain. |
-| 0:20-0:45 | Problem | Who suffers, how often, what it costs (time/money). One number if possible. |
-| 0:45-1:10 | Solution | One sentence: "We built X that helps Y do Z." |
-| 1:10-2:10 | Live demo | The demo path from PLAN.md. 3 steps max. No explaining code. |
-| 2:10-2:30 | How we built it | 4 humans + 4 AI agents, built in N hours, contract-first. One line, shows speed. |
-| 2:30-2:50 | Impact / next steps | Who would use it, how it earns or saves, what we'd do next week. |
-| 2:50-3:00 | Close | Repeat the one-sentence value + thank you. |
+| Time | Speaker notes |
+|---|---|
+| 0:00–0:25 | “It is month-end. A manager asks for approved November expenses by department and category. The finance specialist has two registers open and needs a CSV safe to share.” |
+| 0:25–0:50 | “Building that file means checking the month and approval status, grouping the amounts, and removing employee fields. Every new request can change the filters or the breakdown.” |
+| 0:50–1:10 | “We built a voice-controlled reporting workflow for finance operations. Choose the files on screen, describe the report in one request, and review the export in the browser.” |
+| 1:10–2:10 | With both files loaded, ask which registers are ready. Request November approvals grouped by department and category. Point to EUR 500.00, six included rows, and two excluded drafts. Open the CSV and check Sales / Travel at EUR 200.25. |
+| 2:10–2:30 | “VoiceOS selects the tool. A local backend applies the filters and produces the totals. The browser shows the result and offers an export with four aggregate columns. VoiceOS receives counts and status.” |
+| 2:30–2:55 | “Our first buyer hypothesis is a finance operations lead. In a paid pilot, compare against the team's spreadsheet workflow, measure time to a correct export and test willingness to pay for a team subscription.” |
+| 2:55–3:00 | “Describe the report, check the numbers, and share the CSV.” |
 
-## Slides (6 max, big text, little words)
-1. Title + one-line value
-2. Problem (one number)
-3. Solution (one screenshot)
-4. Demo (live, slide is a fallback with 3 screenshots)
-5. How it works / how we built it (simple diagram)
-6. Impact + next steps
-
-## Speaker roles
-- Speaker 1: hook, problem, solution
-- Speaker 2: runs the demo while narrating
-- Speaker 3: how built, impact, close
-- Everyone: knows the demo path, can restart it if it breaks
-
-## Demo script
-1. Open: (URL / state)
-2. Action:
-3. Result to point at:
-Rule: say what you click and what the audience should notice. Silence while loading = tell a one-line fact.
-
-## Checklist
-- [ ] Demo data preloaded, no empty screens
-- [ ] Browser zoom 125%, notifications off, tabs closed
-- [ ] Backup: recorded demo video (60-90 s) on desktop
-- [ ] Backup: local run works without internet where possible
-- [ ] Rehearsed twice with a timer
-- [ ] Answers prepared: "What's your business model?", "Who are competitors?", "What did AI do vs humans?", "What's next?"
-
-## Likely Q&A (fill after the case)
-- Q: 
-  A: 
+Use the [recording rundown](../pitch/recording.md) for the submission video and the [reference data](../data/README.md) to verify the result. Quote timing only after the [matched manual and VoiceOS runs](../pitch/timing.md) are complete.
