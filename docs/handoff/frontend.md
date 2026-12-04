@@ -53,3 +53,7 @@ Where: frontend/app/role-demo.tsx, frontend/app/style.css and frontend/app/works
 ## 20:27 — frontend — DONE
 What: Improved receipt selection and report scanning with proportional group bars. Sample matches team reference: 500.00 EUR, six included rows, two drafts and four groups.
 Where: frontend/app/workspace.tsx, frontend/app/style.css and frontend/mocks/finance.json. Build and Chrome checks passed at 1440 and 390 px, including exact CSV contents.
+
+## 20:43 — frontend — DONE
+What: Refined the finance layout with a compact role strip, glass report and self-hosted Golos Text and IBM Plex Mono. Chrome verified desktop and mobile layouts, keyboard navigation, font loading, reduced motion and exact sample CSV.
+Where: frontend/app, frontend/next.config.mjs and installed font packages.
